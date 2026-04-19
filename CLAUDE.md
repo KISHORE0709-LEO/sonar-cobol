@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-SonarSource Flex Plugin - a static code analyzer for ActionScript/Flex language that integrates with SonarQube. The plugin parses Flex/ActionScript source files, computes metrics, and reports code quality issues.
+SonarQube Plugin – Unisys COBOL85. A static code analyzer for Unisys MCP COBOL85 programs that integrates with SonarQube. The plugin parses `.c85`, `.C85`, `.c85_m`, and `.C85_m` source files, computes metrics, and reports code quality issues.
 
 ## Build Commands
 
@@ -16,45 +16,38 @@ mvn clean install -DskipTests
 mvn clean install
 
 # Run unit tests for a specific module
-mvn test -pl flex-checks
+mvn test -pl cobol-checks
 
 # Run a single test class
-mvn test -pl flex-checks -Dtest=EmptyStatementCheckTest
-
-# Run integration tests (requires QA environment)
-mvn verify -Pit-ruling -pl its/ruling
+mvn test -pl cobol-checks -Dtest=CobolHardcodedCredentialsCheckTest
 ```
 
 ## Module Structure
 
-- **flex-squid**: Core parsing library using SonarSource SSLR (SonarSource Language Recognizer)
-  - `FlexGrammar.java` - Complete ActionScript 3 grammar definition
-  - `FlexVisitor.java` - AST visitor base class for traversing parsed trees
-  - `FlexCheck.java` - Base interface for implementing code checks
+- **cobol-squid**: Core parsing library using SonarSource SSLR (SonarSource Language Recognizer)
+  - `CobolGrammar.java` - Complete Unisys COBOL85 grammar definition
+  - `CobolVisitor.java` - AST visitor base class for traversing parsed trees
+  - `CobolCheck.java` - Base interface for implementing code checks
 
-- **flex-checks**: All code quality rules (~80 checks)
+- **cobol-checks**: All code quality rules (~21 checks)
   - `CheckList.java` - Registry of all available checks
-  - Each check extends `FlexVisitor` and implements `FlexCheck`
+  - Each check extends `CobolVisitor` and implements `CobolCheck`
 
-- **sonar-flex-plugin**: SonarQube plugin assembly
-  - `FlexPlugin.java` - Plugin entry point, registers extensions
-  - `FlexSquidSensor.java` - Main sensor that orchestrates file analysis
+- **sonar-cobol-plugin**: SonarQube plugin assembly
+  - `CobolPlugin.java` - Plugin entry point, registers extensions
+  - `CobolSquidSensor.java` - Main sensor that orchestrates file analysis
 
-- **sslr-flex-toolkit**: Development tool for testing grammar
-
-- **its/**: Integration tests (skipped by default)
-  - `its/plugin` - Plugin integration tests
-  - `its/ruling` - Rule regression tests against sample projects
+- **sslr-cobol-toolkit**: Development tool for testing grammar
 
 ## Writing Checks
 
 Checks are AST visitors that subscribe to specific grammar nodes:
 
 ```java
-public class MyCheck extends FlexVisitor implements FlexCheck {
+public class MyCheck extends CobolVisitor implements CobolCheck {
   @Override
   public List<AstNodeType> subscribedTo() {
-    return Collections.singletonList(FlexGrammar.IF_STATEMENT);
+    return Collections.singletonList(CobolGrammar.COBOL_IF_STATEMENT);
   }
 
   @Override
@@ -66,13 +59,8 @@ public class MyCheck extends FlexVisitor implements FlexCheck {
 ```
 
 Test files use comment annotations for expected issues:
-```actionscript
-if (true) { } // Noncompliant {{Expected message}}
-```
-
-Testing uses `FlexVerifier`:
-```java
-FlexVerifier.verify(new File("src/test/resources/checks/MyCheck.as"), new MyCheck());
+```cobol
+IF X > 0 END-IF. *> Noncompliant {{Expected message}}
 ```
 
 ## Key Dependencies
@@ -83,9 +71,9 @@ FlexVerifier.verify(new File("src/test/resources/checks/MyCheck.as"), new MyChec
 
 ## Grammar Reference
 
-The grammar in `FlexGrammar.java` defines all ActionScript 3 constructs. Key entry points:
-- `PROGRAM` - Root rule
-- `CLASS_DEF`, `INTERFACE_DEF` - Type definitions
-- `FUNCTION_DEF` - Function declarations
-- `STATEMENT` - All statement types
-- `ASSIGNMENT_EXPR` - Expression hierarchy root
+The grammar in `CobolGrammar.java` defines all Unisys COBOL85 constructs. Key entry points:
+- `COBOL_PROGRAM` - Root rule
+- `IDENTIFICATION_DIVISION`, `DATA_DIVISION`, `PROCEDURE_DIVISION` - Division structure
+- `PARAGRAPH`, `PROCEDURE_SECTION` - Code organisation
+- `COBOL_STATEMENT` - All statement types
+- `COBOL_IF_STATEMENT`, `PERFORM_STATEMENT` - Control flow

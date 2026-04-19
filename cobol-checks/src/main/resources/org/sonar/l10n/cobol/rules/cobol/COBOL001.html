@@ -1,0 +1,7 @@
+<p>Hardcoded numeric values (magic numbers) make code harder to understand and maintain. Define named constants in WORKING-STORAGE SECTION instead.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>MOVE 5000 TO WS-SALARY.</pre>
+<h2>Compliant Solution</h2>
+<pre>01 WS-BASE-SALARY PIC 9(5) VALUE 5000.
+...
+MOVE WS-BASE-SALARY TO WS-SALARY.</pre>

@@ -1,0 +1,16 @@
+<p>DATA DIVISION items should be properly structured for readability and maintainability.</p>
+<h2>Issues detected</h2>
+<ul>
+  <li>Using <code>FILLER</code> instead of a meaningful variable name.</li>
+  <li>Elementary items missing a <code>PIC</code> clause.</li>
+</ul>
+<h2>Noncompliant Code Example</h2>
+<pre>
+01 FILLER PIC X(10).
+01 WS-NAME.
+</pre>
+<h2>Compliant Solution</h2>
+<pre>
+01 WS-PADDING PIC X(10).
+01 WS-NAME    PIC X(30).
+</pre>

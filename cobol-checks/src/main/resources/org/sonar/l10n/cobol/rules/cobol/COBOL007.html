@@ -1,0 +1,6 @@
+<p>A paragraph that is defined but never called via PERFORM is dead code. Remove it or add a PERFORM call.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>MY-PARA.
+   DISPLAY "HELLO".   *> never called</pre>
+<h2>Compliant Solution</h2>
+<pre>*> Either remove MY-PARA or add: PERFORM MY-PARA.</pre>

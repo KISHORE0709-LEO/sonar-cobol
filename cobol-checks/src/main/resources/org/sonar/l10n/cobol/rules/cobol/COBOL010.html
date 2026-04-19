@@ -1,0 +1,39 @@
+<p>Hardcoding sensitive information such as passwords, usernames, IP addresses, hostnames, API keys, or tokens
+directly in source code is a security risk. If the source code is exposed (e.g. via version control), the
+credentials are compromised. This rule flags such literals as a <strong>Security Hotspot</strong> requiring review.</p>
+
+<h2>What is a Security Hotspot?</h2>
+<p>This is not necessarily a bug — it is a place in the code that requires a security review to confirm
+whether the hardcoded value poses a real risk in your deployment context.</p>
+
+<h2>Noncompliant Code Example</h2>
+<pre>
+WORKING-STORAGE SECTION.
+  01 WS-PASSWORD  PIC X(20) VALUE "password123".   *&gt; Noncompliant
+  01 WS-DB-HOST   PIC X(20) VALUE "192.168.1.10".  *&gt; Noncompliant
+  01 WS-API-KEY   PIC X(40) VALUE "abc123secret".  *&gt; Noncompliant
+
+PROCEDURE DIVISION.
+  MOVE "admin" TO WS-USERNAME.                     *&gt; Noncompliant
+</pre>
+
+<h2>Compliant Solution</h2>
+<pre>
+WORKING-STORAGE SECTION.
+  01 WS-PASSWORD  PIC X(20).
+  01 WS-DB-HOST   PIC X(20).
+  01 WS-API-KEY   PIC X(40).
+
+PROCEDURE DIVISION.
+  ACCEPT WS-PASSWORD  FROM ENVIRONMENT 'APP_PASSWORD'.
+  ACCEPT WS-DB-HOST   FROM ENVIRONMENT 'DB_HOST'.
+  ACCEPT WS-API-KEY   FROM ENVIRONMENT 'API_KEY'.
+  ACCEPT WS-USERNAME  FROM ENVIRONMENT 'APP_USER'.
+</pre>
+
+<h2>Remediation Options</h2>
+<ul>
+  <li>Use <code>ACCEPT &lt;var&gt; FROM ENVIRONMENT '&lt;NAME&gt;'</code> to read values from environment variables at runtime.</li>
+  <li>Read sensitive values from an external configuration file at startup.</li>
+  <li>Use a secrets management service (e.g. AWS Secrets Manager, HashiCorp Vault).</li>
+</ul>

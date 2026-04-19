@@ -1,0 +1,12 @@
+      *> Hello World program in Unisys COBOL85
+      *> Demonstrates basic DISPLAY statement usage
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. HELLO-WORLD.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-MESSAGE PIC X(20) VALUE "Hello, World!".
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+      *> Display the greeting message
+           DISPLAY WS-MESSAGE.
+           STOP RUN.

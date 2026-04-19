@@ -1,0 +1,13 @@
+IDENTIFICATION DIVISION.                                                                                                              
+DATA DIVISION.                                                                
+WORKING-STORAGE SECTION.                                                      
+01 WS-NAME PIC X(20).                                                         
+01 WS-AGE PIC 9(3).                                                           
+01 WS-MESSAGE PIC X(50).                                                      
+                                                                              
+PROCEDURE DIVISION.                                                           
+MAIN-PARA.                                                                    
+    MOVE "JOHN" TO WS-NAME.                                                   
+    MOVE "HELLO, JOHN" TO WS-MESSAGE.                                         
+    DISPLAY WS-MESSAGE.                                                       
+    STOP RUN.

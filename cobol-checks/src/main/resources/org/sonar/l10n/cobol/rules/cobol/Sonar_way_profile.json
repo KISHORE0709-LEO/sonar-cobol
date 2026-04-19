@@ -1,0 +1,15 @@
+{
+  "name": "Sonar way",
+  "ruleKeys": [
+    "S1481",
+    "COBOL001",
+    "COBOL003",
+    "COBOL004",
+    "COBOL005",
+    "COBOL006",
+    "COBOL007",
+    "COBOL008",
+    "COBOL009",
+    "COBOL010"
+  ]
+}

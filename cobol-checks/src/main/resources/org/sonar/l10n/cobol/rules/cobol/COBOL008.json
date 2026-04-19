@@ -1,0 +1,11 @@
+{
+  "title": "Cognitive complexity of paragraphs should not be too high",
+  "type": "CODE_SMELL",
+  "status": "ready",
+  "remediation": {
+    "func": "Constant/Issue",
+    "constantCost": "15min"
+  },
+  "tags": ["brain-overload"],
+  "defaultSeverity": "Critical"
+}

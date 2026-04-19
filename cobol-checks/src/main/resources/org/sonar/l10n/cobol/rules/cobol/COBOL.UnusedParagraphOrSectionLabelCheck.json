@@ -1,0 +1,1 @@
+{"title":"Unused paragraphs and sections should be removed","type":"CODE_SMELL","status":"ready","remediation":{"func":"Constant/Issue","constantCost":"10min"},"tags":["unused"],"defaultSeverity":"Major"}

@@ -1,0 +1,13 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. UNUSEDTEST.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-AGE      PIC 9(3).
+       01 WS-NAME     PIC A(10).
+       01 WS-SALARY   PIC 9(5).
+
+       PROCEDURE DIVISION.
+           MOVE "KISHORE" TO WS-NAME.
+           DISPLAY WS-NAME.
+           STOP RUN.

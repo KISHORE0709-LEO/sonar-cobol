@@ -1,0 +1,16 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.dependency.packagePresentation": "hierarchical",
+  "maven.executable.preferMavenWrapper": false,
+  "java.project.referencedLibraries": [
+    "sslr-cobol-toolkit/target/sslr-cobol-toolkit-1.0.0-SNAPSHOT.jar",
+    "cobol-squid/target/cobol-squid-1.0.0-SNAPSHOT.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\org\\sonarsource\\sslr\\sslr-toolkit\\1.25.1.3886\\sslr-toolkit-1.25.1.3886.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\org\\sonarsource\\sslr\\sslr-core\\1.25.1.3886\\sslr-core-1.25.1.3886.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\org\\codehaus\\sonar\\sonar-colorizer\\3.7\\sonar-colorizer-3.7.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\org\\codehaus\\sonar\\sonar-channel\\3.7\\sonar-channel-3.7.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\com\\google\\guava\\guava\\33.5.0-jre\\guava-33.5.0-jre.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\commons-io\\commons-io\\2.21.0\\commons-io-2.21.0.jar",
+    "C:\\Users\\kisho\\.m2\\repository\\org\\slf4j\\slf4j-api\\1.6.2\\slf4j-api-1.6.2.jar"
+  ]
+}

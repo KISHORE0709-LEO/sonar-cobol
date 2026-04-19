@@ -1,0 +1,34 @@
+<p>
+  Two or more branches in the same conditional structure share identical implementations.
+  This is at best duplicate code and at worst a logic error — each branch should test a distinct condition
+  and perform a distinct action.
+</p>
+
+<p>
+  <strong>Note:</strong> When a conditional has exactly 2 branches (IF + ELSE) and both are identical,
+  only rule S3923 ("All branches identical") is reported. S1871 is suppressed in that case to avoid
+  a redundant, conflicting issue on the same node.
+  S1871 fires only when a chain has <em>more than 2 branches</em> and only <em>some</em> of them are duplicates.
+</p>
+
+<h2>Noncompliant Code Example</h2>
+<pre>
+IF WS-CODE = 1
+    PERFORM PROCESS-A
+ELSE IF WS-CODE = 2
+    PERFORM PROCESS-B
+ELSE
+    PERFORM PROCESS-A         *&gt; Noncompliant — duplicates the first branch
+END-IF.
+</pre>
+
+<h2>Compliant Solution</h2>
+<pre>
+IF WS-CODE = 1
+    PERFORM PROCESS-A
+ELSE IF WS-CODE = 2
+    PERFORM PROCESS-B
+ELSE
+    PERFORM PROCESS-C
+END-IF.
+</pre>

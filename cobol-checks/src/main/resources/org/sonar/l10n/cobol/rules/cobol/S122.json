@@ -1,0 +1,1 @@
+{"title":"Statements should be on separate lines","type":"CODE_SMELL","status":"ready","remediation":{"func":"Constant/Issue","constantCost":"2min"},"tags":["convention"],"defaultSeverity":"Major"}

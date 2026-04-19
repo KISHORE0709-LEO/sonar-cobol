@@ -1,0 +1,7 @@
+<p>An IF condition that compares two literal values and is always false creates unreachable (dead) code. This is likely a bug or leftover from debugging.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>IF 1 = 2
+   DISPLAY "NEVER EXECUTES"
+END-IF.</pre>
+<h2>Compliant Solution</h2>
+<pre>*> Remove the dead code block entirely.</pre>

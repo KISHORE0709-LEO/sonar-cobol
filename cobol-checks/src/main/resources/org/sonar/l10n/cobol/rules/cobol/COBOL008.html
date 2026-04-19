@@ -1,0 +1,11 @@
+<p>Deeply nested IF statements make code hard to read and test. Refactor by extracting logic into separate paragraphs or simplifying conditions.</p>
+<h2>Noncompliant Code Example</h2>
+<pre>IF A > 0
+  IF B > 0
+    IF C > 0
+      IF D > 0   *> nesting depth 4 — too deep
+        DISPLAY "DEEP"
+      END-IF
+    END-IF
+  END-IF
+END-IF.</pre>

@@ -1,9 +1,9 @@
 {
-  "rules-metadata-path": "./flex-checks/src/main/resources/org/sonar/l10n/flex/rules/flex",
+  "rules-metadata-path": "./cobol-checks/src/main/resources/org/sonar/l10n/flex/rules/flex",
   "languages": [
-    "FLEX"
+    "cobol"
   ],
-  "latest-update": "2024-11-25T11:36:05.186615Z",
+  "latest-update": "2026-01-01T00:00:00.000000Z",
   "options": {
     "no-language-in-filenames": true,
     "preserve-filenames": true

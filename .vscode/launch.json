@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "CobolToolkit",
+      "request": "launch",
+      "mainClass": "org.sonar.cobol.toolkit.CobolToolkit",
+      "projectName": "sslr-cobol-toolkit",
+      "classPaths": [
+        "${workspaceFolder}/sslr-cobol-toolkit/target/classes",
+        "${workspaceFolder}/cobol-squid/target/classes",
+        "${userHome}/.m2/repository/org/sonarsource/sslr/sslr-toolkit/1.25.1.3886/sslr-toolkit-1.25.1.3886.jar",
+        "${userHome}/.m2/repository/org/sonarsource/sslr/sslr-core/1.25.1.3886/sslr-core-1.25.1.3886.jar",
+        "${userHome}/.m2/repository/org/sonarsource/sslr/sslr-xpath/1.25.1.3886/sslr-xpath-1.25.1.3886.jar",
+        "${userHome}/.m2/repository/org/codehaus/sonar/sonar-colorizer/3.7/sonar-colorizer-3.7.jar",
+        "${userHome}/.m2/repository/org/codehaus/sonar/sonar-channel/3.7/sonar-channel-3.7.jar",
+        "${userHome}/.m2/repository/com/google/guava/guava/33.5.0-jre/guava-33.5.0-jre.jar",
+        "${userHome}/.m2/repository/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+        "${userHome}/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+        "${userHome}/.m2/repository/commons-io/commons-io/2.21.0/commons-io-2.21.0.jar",
+        "${userHome}/.m2/repository/org/slf4j/slf4j-api/1.6.2/slf4j-api-1.6.2.jar",
+        "${userHome}/.m2/repository/jaxen/jaxen/1.1.4/jaxen-1.1.4.jar",
+        "${userHome}/.m2/repository/org/ow2/asm/asm/9.0/asm-9.0.jar"
+      ]
+    }
+  ]
+}

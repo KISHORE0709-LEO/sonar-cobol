@@ -1,0 +1,41 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. TEST.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 WS-PIN     PIC 9(4).
+       01 WS-BAL     PIC 9(5).
+       01 WS-LIMIT   PIC 9(5).
+       01 WS-RESP    PIC X(08).
+       01 WS-MSG     PIC X(05).
+       01 WS1        PIC 9(3).
+       01 WS-UNUSED  PIC 9(3).
+
+       PROCEDURE DIVISION.
+
+       MAIN-PARA.
+           MOVE 1234 TO WS-PIN.
+           MOVE 20000 TO WS-BAL.
+           MOVE 10000 TO WS-LIMIT.
+           MOVE "HELLO" TO WS-MSG.
+
+           IF WS-PIN = 1234
+               MOVE "APPROVED" TO WS-RESP
+           ELSE
+               MOVE "DENIED" TO WS-RESP
+           END-IF.
+
+           IF WS-BAL > 10000
+               IF WS-BAL > 10000
+                   MOVE "HIGH" TO WS-MSG
+               END-IF
+           END-IF.
+
+           IF 1 = 2
+               DISPLAY "NEVER EXECUTES"
+           END-IF.
+
+           DISPLAY WS-PIN.
+           DISPLAY WS-BAL.
+
+           STOP RUN.

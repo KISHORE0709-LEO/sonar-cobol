@@ -1,0 +1,417 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] COBOL                                                              [pom]
+[INFO] COBOL :: Squid                                                     [jar]
+[INFO] COBOL :: Checks                                                    [jar]
+[INFO] SonarSource COBOL analyzer :: SonarQube Plugin            [sonar-plugin]
+[INFO] COBOL :: SSLR Toolkit                                              [jar]
+[INFO] 
+[INFO] --------------------< org.sonarsource.cobol:cobol >---------------------
+[INFO] Building COBOL 1.0.0-SNAPSHOT                                      [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ cobol ---
+[INFO] Deleting d:\Kishore\Unisys....SonarColab\sonar-cobol\target
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ cobol ---
+[INFO] Executing: cmd.exe /X /C "git log -1 --no-merges "--format=format:%H %aI %aE %aN""
+[INFO] Working directory: d:\Kishore\Unisys....SonarColab\sonar-cobol
+[INFO] Storing buildNumber: 68bd0b5c1a97c5f553e3a2b180bf5da48658cada at timestamp: 1775468383981
+[INFO] Executing: cmd.exe /X /C "git symbolic-ref HEAD"
+[INFO] Working directory: d:\Kishore\Unisys....SonarColab\sonar-cobol
+[INFO] Storing scmBranch: master
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce) @ cobol ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 6: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 7: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 8: org.apache.maven.enforcer.rules.RequirePluginVersions passed
+[INFO] 
+[INFO] --- license:4.6:check (enforce-license-headers) @ cobol ---
+[INFO] Checking licenses...
+[INFO] 
+[INFO] --- bsh:1.4:run (compute-artifact-display-version) @ cobol ---
+[INFO] Executing Script
+[INFO] file class java.lang.Object
+[INFO] script class java.lang.String
+[INFO] evaluating script if (! "1.0.0-SNAPSHOT".endsWith("-SNAPSHOT")) { [+ 14 omitted line(s)]
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ cobol ---
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ cobol ---
+[INFO] Installing d:\Kishore\Unisys....SonarColab\sonar-cobol\pom.xml to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol\1.0.0-SNAPSHOT\cobol-1.0.0-SNAPSHOT.pom
+[INFO] 
+[INFO] -----------------< org.sonarsource.cobol:cobol-squid >------------------
+[INFO] Building COBOL :: Squid 1.0.0-SNAPSHOT                             [2/5]
+[INFO]   from cobol-squid\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ cobol-squid ---
+[INFO] Deleting D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\target
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ cobol-squid ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce) @ cobol-squid ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 8: org.apache.maven.enforcer.rules.RequirePluginVersions passed
+[INFO] 
+[INFO] --- license:4.6:check (enforce-license-headers) @ cobol-squid ---
+[INFO] Checking licenses...
+[INFO] 
+[INFO] --- bsh:1.4:run (compute-artifact-display-version) @ cobol-squid ---
+[INFO] Executing Script
+[INFO] file class java.lang.Object
+[INFO] script class java.lang.String
+[INFO] evaluating script if (! "1.0.0-SNAPSHOT".endsWith("-SNAPSHOT")) { [+ 14 omitted line(s)]
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ cobol-squid ---
+[INFO] skip non existing resourceDirectory D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ cobol-squid ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 36 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ cobol-squid ---
+[INFO] Copying 13 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ cobol-squid ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 105 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ cobol-squid ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ cobol-squid ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\target\cobol-squid-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ cobol-squid ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\target\cobol-squid-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ cobol-squid ---
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\pom.xml to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol-squid\1.0.0-SNAPSHOT\cobol-squid-1.0.0-SNAPSHOT.pom
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\target\cobol-squid-1.0.0-SNAPSHOT.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol-squid\1.0.0-SNAPSHOT\cobol-squid-1.0.0-SNAPSHOT.jar
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-squid\target\cobol-squid-1.0.0-SNAPSHOT-sources.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol-squid\1.0.0-SNAPSHOT\cobol-squid-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] -----------------< org.sonarsource.cobol:cobol-checks >-----------------
+[INFO] Building COBOL :: Checks 1.0.0-SNAPSHOT                            [3/5]
+[INFO]   from cobol-checks\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ cobol-checks ---
+[INFO] Deleting D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\target
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ cobol-checks ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce) @ cobol-checks ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 8: org.apache.maven.enforcer.rules.RequirePluginVersions passed
+[INFO] 
+[INFO] --- license:4.6:check (enforce-license-headers) @ cobol-checks ---
+[INFO] Checking licenses...
+[INFO] 
+[INFO] --- bsh:1.4:run (compute-artifact-display-version) @ cobol-checks ---
+[INFO] Executing Script
+[INFO] file class java.lang.Object
+[INFO] script class java.lang.String
+[INFO] evaluating script if (! "1.0.0-SNAPSHOT".endsWith("-SNAPSHOT")) { [+ 14 omitted line(s)]
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ cobol-checks ---
+[INFO] Copying 187 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ cobol-checks ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 112 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ cobol-checks ---
+[INFO] Copying 135 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ cobol-checks ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 99 source files with javac [debug release 17] to target\test-classes
+[INFO] /D:/Kishore/Unisys....SonarColab/sonar-cobol/cobol-checks/src/test/java/org/sonar/flex/checks/ClassComplexityCheckTest.java: D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\src\test\java\org\sonar\flex\checks\ClassComplexityCheckTest.java uses or overrides a deprecated API.
+[INFO] /D:/Kishore/Unisys....SonarColab/sonar-cobol/cobol-checks/src/test/java/org/sonar/flex/checks/ClassComplexityCheckTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ cobol-checks ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ cobol-checks ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\target\cobol-checks-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ cobol-checks ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\target\cobol-checks-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ cobol-checks ---
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\pom.xml to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol-checks\1.0.0-SNAPSHOT\cobol-checks-1.0.0-SNAPSHOT.pom
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\target\cobol-checks-1.0.0-SNAPSHOT.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol-checks\1.0.0-SNAPSHOT\cobol-checks-1.0.0-SNAPSHOT.jar
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\cobol-checks\target\cobol-checks-1.0.0-SNAPSHOT-sources.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\cobol-checks\1.0.0-SNAPSHOT\cobol-checks-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --------------< org.sonarsource.cobol:sonar-cobol-plugin >--------------
+[INFO] Building SonarSource COBOL analyzer :: SonarQube Plugin 1.0.0-SNAPSHOT [4/5]
+[INFO]   from sonar-cobol-plugin\pom.xml
+[INFO] ----------------------------[ sonar-plugin ]----------------------------
+[WARNING] Could not transfer metadata org.codehaus.woodstox:stax2-api/maven-metadata.xml from/to maven-default-http-blocker (http://0.0.0.0/): Blocked mirror for repositories: [codehaus (http://repository.codehaus.org, default, releases+snapshots), maven (http://repo1.maven.org/maven2, default, releases+snapshots)]
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ sonar-cobol-plugin ---
+[INFO] Deleting D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ sonar-cobol-plugin ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce) @ sonar-cobol-plugin ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 8: org.apache.maven.enforcer.rules.RequirePluginVersions passed
+[INFO] 
+[INFO] --- license:4.6:check (enforce-license-headers) @ sonar-cobol-plugin ---
+[INFO] Checking licenses...
+[INFO] 
+[INFO] --- sonar-packaging:1.25.0.11:check (default-check) @ sonar-cobol-plugin ---
+[INFO] 
+[INFO] --- bsh:1.4:run (compute-artifact-display-version) @ sonar-cobol-plugin ---
+[INFO] Executing Script
+[INFO] file class java.lang.Object
+[INFO] script class java.lang.String
+[INFO] evaluating script if (! "1.0.0-SNAPSHOT".endsWith("-SNAPSHOT")) { [+ 14 omitted line(s)]
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sonar-cobol-plugin ---
+[INFO] Copying 16 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ sonar-cobol-plugin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug release 17] to target\classes
+[WARNING] /D:/Kishore/Unisys....SonarColab/sonar-cobol/sonar-cobol-plugin/src/main/java/org/sonar/plugins/cobol/CobolPlugin.java:[42,36] MODULE in org.sonar.api.config.PropertyDefinition.ConfigScope has been deprecated and marked for removal
+[INFO] /D:/Kishore/Unisys....SonarColab/sonar-cobol/sonar-cobol-plugin/src/main/java/org/sonar/plugins/cobol/CobolSquidSensor.java: D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\src\main\java\org\sonar\plugins\cobol\CobolSquidSensor.java uses or overrides a deprecated API.
+[INFO] /D:/Kishore/Unisys....SonarColab/sonar-cobol/sonar-cobol-plugin/src/main/java/org/sonar/plugins/cobol/CobolSquidSensor.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sonar-cobol-plugin ---
+[INFO] Copying 11 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ sonar-cobol-plugin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ sonar-cobol-plugin ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- sonar-packaging:1.25.0.11:sonar-plugin (default-sonar-plugin) @ sonar-cobol-plugin ---
+[INFO] -------------------------------------------------------
+[INFO] Plugin definition in update center
+[INFO]     Key: cobol
+[INFO]     Name: COBOL Code Quality and Security
+[INFO]     Description: Code Quality and Security for COBOL
+[INFO]     Version: 1.0.0-SNAPSHOT
+[INFO]     Display Version: 1.0.0-SNAPSHOT
+[INFO]     Entry-point Class: org.sonar.plugins.cobol.CobolPlugin
+[INFO]     Required Plugins: 
+[INFO]     Does the plugin support SonarLint?: false
+[INFO]     Use Child-first ClassLoader: false
+[INFO]     Base Plugin: 
+[INFO]     Homepage URL: http://redirect.sonarsource.com/plugins/flex.html
+[INFO]     Minimal Sonar Plugin API Version: 9.9
+[INFO]     Licensing: SSALv1
+[INFO]     Organization: SonarSource
+[INFO]     Organization URL: http://www.sonarsource.com
+[INFO]     Terms and Conditions: 
+[INFO]     Issue Tracker URL: http://jira.sonarsource.com/browse/SONARFLEX
+[INFO]     Build date: 2026-04-06T09:39:57+0000
+[INFO]     Sources URL: https://github.com/SonarSource/sonar-flex
+[INFO]     Developers: Micha? Zgliczy?ski,Victor Diez
+[INFO]     Minimal JRE Specification Version: 
+[INFO]     Minimal Node.js Version: 
+[INFO]     Languages for which this plugin should be downloaded: cobol
+[INFO] Skip packaging of dependencies
+[INFO] -------------------------------------------------------
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target\sonar-cobol-plugin-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ sonar-cobol-plugin ---
+[INFO] Including com.google.code.findbugs:jsr305:jar:3.0.2 in the shaded jar.
+[INFO] Including org.sonarsource.cobol:cobol-squid:jar:1.0.0-SNAPSHOT in the shaded jar.
+[INFO] Including org.sonarsource.sslr:sslr-core:jar:1.25.1.3886 in the shaded jar.
+[INFO] Including org.ow2.asm:asm:jar:9.0 in the shaded jar.
+[INFO] Including org.sonarsource.cobol:cobol-checks:jar:1.0.0-SNAPSHOT in the shaded jar.
+[INFO] Including org.sonarsource.sslr:sslr-xpath:jar:1.25.1.3886 in the shaded jar.
+[INFO] Including jaxen:jaxen:jar:1.1.4 in the shaded jar.
+[INFO] Including org.sonarsource.analyzer-commons:sonar-analyzer-recognizers:jar:2.21.0.4626 in the shaded jar.
+[INFO] Including org.sonarsource.analyzer-commons:sonar-analyzer-commons:jar:2.21.0.4626 in the shaded jar.
+[INFO] Including org.codehaus.woodstox:woodstox-core-lgpl:jar:4.4.1 in the shaded jar.
+[INFO] Including javax.xml.stream:stax-api:jar:1.0-2 in the shaded jar.
+[INFO] Including org.codehaus.woodstox:stax2-api:jar:3.1.4 in the shaded jar.
+[INFO] Including org.codehaus.staxmate:staxmate:jar:2.0.1 in the shaded jar.
+[INFO] Including stax:stax-api:jar:1.0.1 in the shaded jar.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] stax-api-1.0-2.jar, stax-api-1.0.1.jar define 37 overlapping classes: 
+[WARNING]   - javax.xml.stream.EventFilter
+[WARNING]   - javax.xml.stream.FactoryConfigurationError
+[WARNING]   - javax.xml.stream.FactoryFinder
+[WARNING]   - javax.xml.stream.FactoryFinder$1
+[WARNING]   - javax.xml.stream.FactoryFinder$ClassLoaderFinder
+[WARNING]   - javax.xml.stream.FactoryFinder$ClassLoaderFinderConcrete
+[WARNING]   - javax.xml.stream.Location
+[WARNING]   - javax.xml.stream.StreamFilter
+[WARNING]   - javax.xml.stream.XMLEventFactory
+[WARNING]   - javax.xml.stream.XMLEventReader
+[WARNING]   - 27 more...
+[WARNING] asm-9.0.jar, cobol-checks-1.0.0-SNAPSHOT.jar, cobol-squid-1.0.0-SNAPSHOT.jar, jaxen-1.1.4.jar, jsr305-3.0.2.jar, sonar-analyzer-commons-2.21.0.4626.jar, sonar-analyzer-recognizers-2.21.0.4626.jar, sonar-cobol-plugin-1.0.0-SNAPSHOT.jar, sslr-core-1.25.1.3886.jar, sslr-xpath-1.25.1.3886.jar, stax-api-1.0-2.jar, stax-api-1.0.1.jar, stax2-api-3.1.4.jar, staxmate-2.0.1.jar, woodstox-core-lgpl-4.4.1.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] jsr305-3.0.2.jar, sonar-analyzer-commons-2.21.0.4626.jar define 37 overlapping classes and resources: 
+[WARNING]   - META-INF/maven/com.google.code.findbugs/jsr305/pom.properties
+[WARNING]   - META-INF/maven/com.google.code.findbugs/jsr305/pom.xml
+[WARNING]   - javax.annotation.CheckForNull
+[WARNING]   - javax.annotation.CheckForSigned
+[WARNING]   - javax.annotation.CheckReturnValue
+[WARNING]   - javax.annotation.Detainted
+[WARNING]   - javax.annotation.MatchesPattern
+[WARNING]   - javax.annotation.MatchesPattern$Checker
+[WARNING]   - javax.annotation.Nonnegative
+[WARNING]   - javax.annotation.Nonnegative$Checker
+[WARNING]   - 27 more...
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target\sonar-cobol-plugin-1.0.0-SNAPSHOT.jar with D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target\sonar-cobol-plugin-1.0.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ sonar-cobol-plugin ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target\sonar-cobol-plugin-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ sonar-cobol-plugin ---
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\pom.xml to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\sonar-cobol-plugin\1.0.0-SNAPSHOT\sonar-cobol-plugin-1.0.0-SNAPSHOT.pom
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target\sonar-cobol-plugin-1.0.0-SNAPSHOT.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\sonar-cobol-plugin\1.0.0-SNAPSHOT\sonar-cobol-plugin-1.0.0-SNAPSHOT.jar
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\sonar-cobol-plugin\target\sonar-cobol-plugin-1.0.0-SNAPSHOT-sources.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\sonar-cobol-plugin\1.0.0-SNAPSHOT\sonar-cobol-plugin-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --------------< org.sonarsource.cobol:sslr-cobol-toolkit >--------------
+[INFO] Building COBOL :: SSLR Toolkit 1.0.0-SNAPSHOT                      [5/5]
+[INFO]   from sslr-cobol-toolkit\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ sslr-cobol-toolkit ---
+[INFO] Deleting D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target
+[INFO] 
+[INFO] --- buildnumber:3.2.1:create (default) @ sslr-cobol-toolkit ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce) @ sslr-cobol-toolkit ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 2: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 5: org.apache.maven.enforcer.rules.property.RequireProperty passed
+[INFO] Rule 8: org.apache.maven.enforcer.rules.RequirePluginVersions passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java17) @ sslr-cobol-toolkit ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- license:4.6:check (enforce-license-headers) @ sslr-cobol-toolkit ---
+[INFO] Checking licenses...
+[INFO] 
+[INFO] --- bsh:1.4:run (compute-artifact-display-version) @ sslr-cobol-toolkit ---
+[INFO] Executing Script
+[INFO] file class java.lang.Object
+[INFO] script class java.lang.String
+[INFO] evaluating script if (! "1.0.0-SNAPSHOT".endsWith("-SNAPSHOT")) { [+ 14 omitted line(s)]
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ sslr-cobol-toolkit ---
+[INFO] skip non existing resourceDirectory D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ sslr-cobol-toolkit ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target\classes
+[INFO] /D:/Kishore/Unisys....SonarColab/sonar-cobol/sslr-cobol-toolkit/src/main/java/org/sonar/cobol/toolkit/CobolToolkit.java: D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\src\main\java\org\sonar\cobol\toolkit\CobolToolkit.java uses or overrides a deprecated API.
+[INFO] /D:/Kishore/Unisys....SonarColab/sonar-cobol/sslr-cobol-toolkit/src/main/java/org/sonar/cobol/toolkit/CobolToolkit.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ sslr-cobol-toolkit ---
+[INFO] skip non existing resourceDirectory D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ sslr-cobol-toolkit ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ sslr-cobol-toolkit ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ sslr-cobol-toolkit ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target\sslr-cobol-toolkit-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ sslr-cobol-toolkit ---
+[INFO] Including org.sonarsource.cobol:cobol-squid:jar:1.0.0-SNAPSHOT in the shaded jar.
+[INFO] Including org.sonarsource.sslr:sslr-core:jar:1.25.1.3886 in the shaded jar.
+[INFO] Including com.google.code.findbugs:jsr305:jar:3.0.2 in the shaded jar.
+[INFO] Including org.ow2.asm:asm:jar:9.0 in the shaded jar.
+[INFO] Including org.sonarsource.sslr:sslr-toolkit:jar:1.25.1.3886 in the shaded jar.
+[INFO] Including org.sonarsource.sslr:sslr-xpath:jar:1.25.1.3886 in the shaded jar.
+[INFO] Including jaxen:jaxen:jar:1.1.4 in the shaded jar.
+[INFO] Including org.codehaus.sonar:sonar-colorizer:jar:3.7 in the shaded jar.
+[INFO] Including org.codehaus.sonar:sonar-channel:jar:3.7 in the shaded jar.
+[INFO] Including commons-io:commons-io:jar:2.21.0 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-api:jar:1.6.2 in the shaded jar.
+[INFO] Including com.google.guava:guava:jar:33.5.0-jre in the shaded jar.
+[INFO] Including com.google.guava:failureaccess:jar:1.0.3 in the shaded jar.
+[INFO] Including com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava in the shaded jar.
+[INFO] Including org.jspecify:jspecify:jar:1.0.0 in the shaded jar.
+[INFO] Including com.google.errorprone:error_prone_annotations:jar:2.41.0 in the shaded jar.
+[INFO] Including com.google.j2objc:j2objc-annotations:jar:3.1 in the shaded jar.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] asm-9.0.jar, cobol-squid-1.0.0-SNAPSHOT.jar, commons-io-2.21.0.jar, error_prone_annotations-2.41.0.jar, failureaccess-1.0.3.jar, guava-33.5.0-jre.jar, j2objc-annotations-3.1.jar, jaxen-1.1.4.jar, jspecify-1.0.0.jar, jsr305-3.0.2.jar, listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar, slf4j-api-1.6.2.jar, sonar-channel-3.7.jar, sonar-colorizer-3.7.jar, sslr-cobol-toolkit-1.0.0-SNAPSHOT.jar, sslr-core-1.25.1.3886.jar, sslr-toolkit-1.25.1.3886.jar, sslr-xpath-1.25.1.3886.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] commons-io-2.21.0.jar, error_prone_annotations-2.41.0.jar, failureaccess-1.0.3.jar, guava-33.5.0-jre.jar, j2objc-annotations-3.1.jar, jspecify-1.0.0.jar define 1 overlapping classes: 
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] failureaccess-1.0.3.jar, guava-33.5.0-jre.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/LICENSE
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target\sslr-cobol-toolkit-1.0.0-SNAPSHOT.jar with D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target\sslr-cobol-toolkit-1.0.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-size) @ sslr-cobol-toolkit ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.files.RequireFilesSize passed
+[INFO] 
+[INFO] --- source:3.3.1:jar-no-fork (attach-sources) @ sslr-cobol-toolkit ---
+[INFO] Building jar: D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target\sslr-cobol-toolkit-1.0.0-SNAPSHOT-sources.jar
+[INFO] 
+[INFO] --- install:3.1.3:install (default-install) @ sslr-cobol-toolkit ---
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\pom.xml to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\sslr-cobol-toolkit\1.0.0-SNAPSHOT\sslr-cobol-toolkit-1.0.0-SNAPSHOT.pom
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target\sslr-cobol-toolkit-1.0.0-SNAPSHOT.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\sslr-cobol-toolkit\1.0.0-SNAPSHOT\sslr-cobol-toolkit-1.0.0-SNAPSHOT.jar
+[INFO] Installing D:\Kishore\Unisys....SonarColab\sonar-cobol\sslr-cobol-toolkit\target\sslr-cobol-toolkit-1.0.0-SNAPSHOT-sources.jar to C:\Users\kisho\.m2\repository\org\sonarsource\cobol\sslr-cobol-toolkit\1.0.0-SNAPSHOT\sslr-cobol-toolkit-1.0.0-SNAPSHOT-sources.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for COBOL 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] COBOL .............................................. SUCCESS [  3.592 s]
+[INFO] COBOL :: Squid ..................................... SUCCESS [  6.014 s]
+[INFO] COBOL :: Checks .................................... SUCCESS [  4.140 s]
+[INFO] SonarSource COBOL analyzer :: SonarQube Plugin ..... SUCCESS [  2.764 s]
+[INFO] COBOL :: SSLR Toolkit .............................. SUCCESS [  1.370 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.220 s
+[INFO] Finished at: 2026-04-06T15:10:00+05:30
+[INFO] ------------------------------------------------------------------------

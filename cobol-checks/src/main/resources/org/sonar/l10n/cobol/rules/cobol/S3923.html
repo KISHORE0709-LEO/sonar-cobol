@@ -1,0 +1,62 @@
+<p>
+  When every branch of a conditional structure performs the same action, the conditional is pointless and should be removed.
+  This rule also detects duplicate branch implementations within larger IF/ELSE-IF/ELSE chains.
+</p>
+
+<h2>Decision logic</h2>
+<ul>
+  <li>
+    <strong>Exactly 2 branches (IF + ELSE):</strong>
+    If both branches are identical, only this rule (S3923) fires.
+    Rule S1871 is intentionally suppressed to avoid a redundant, conflicting issue on the same node.
+  </li>
+  <li>
+    <strong>More than 2 branches (IF + ELSE-IF… + optional ELSE):</strong>
+    <ul>
+      <li>If <em>all</em> branches are identical → S3923 fires once on the IF node.</li>
+      <li>If only <em>some</em> branches share identical implementation → S1871 fires on each duplicate branch.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>Noncompliant Code Example — 2 branches (S3923 only)</h2>
+<pre>
+IF WS-FLAG = 1
+    MOVE "YES" TO WS-RESULT
+ELSE
+    MOVE "YES" TO WS-RESULT   *&gt; Noncompliant — S3923
+END-IF.
+</pre>
+
+<h2>Noncompliant Code Example — all branches identical (S3923)</h2>
+<pre>
+IF WS-CODE = 1
+    PERFORM PROCESS-A
+ELSE IF WS-CODE = 2
+    PERFORM PROCESS-A
+ELSE
+    PERFORM PROCESS-A         *&gt; Noncompliant — S3923
+END-IF.
+</pre>
+
+<h2>Noncompliant Code Example — some branches duplicate (S1871)</h2>
+<pre>
+IF WS-CODE = 1
+    PERFORM PROCESS-A
+ELSE IF WS-CODE = 2
+    PERFORM PROCESS-B
+ELSE
+    PERFORM PROCESS-A         *&gt; Noncompliant — S1871 (duplicates first branch)
+END-IF.
+</pre>
+
+<h2>Compliant Solution</h2>
+<pre>
+IF WS-CODE = 1
+    PERFORM PROCESS-A
+ELSE IF WS-CODE = 2
+    PERFORM PROCESS-B
+ELSE
+    PERFORM PROCESS-C
+END-IF.
+</pre>

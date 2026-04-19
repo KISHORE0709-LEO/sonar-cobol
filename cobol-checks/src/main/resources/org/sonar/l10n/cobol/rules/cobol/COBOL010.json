@@ -1,0 +1,15 @@
+{
+  "title": "Hardcoded sensitive information should not be used",
+  "type": "SECURITY_HOTSPOT",
+  "status": "ready",
+  "remediation": {
+    "func": "Constant/Issue",
+    "constantCost": "30min"
+  },
+  "securityStandards": {
+    "CWE": [259, 321, 798],
+    "OWASP": ["A2", "A3"]
+  },
+  "tags": ["security", "credentials", "owasp-a2", "cwe-798"],
+  "defaultSeverity": "Critical"
+}
