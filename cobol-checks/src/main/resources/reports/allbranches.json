@@ -1,0 +1,57 @@
+{
+  "report": {
+    "generatedOn": "2026-04-30",
+    "rules": [
+      {
+        "id": "S3923",
+        "impact": "MEDIUM",
+        "description": "All branches identical — suggest removing the conditional structure.",
+        "samples": [
+          {
+            "file": "src/test/resources/checks/sample_programs/s3923_invalid_all_branches_identical.c85_m",
+            "classification": "noncompliant",
+            "branches": {
+              "valid": [],
+              "invalid": ["branch1", "branch2"],
+              "duplicate": []
+            }
+          },
+          {
+            "file": "src/test/resources/checks/sample_programs/s3923_valid_non_identical_branches.c85_m",
+            "classification": "compliant",
+            "branches": {
+              "valid": ["branch1", "branch2"],
+              "invalid": [],
+              "duplicate": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "S1871",
+        "impact": "MEDIUM",
+        "description": "Partial duplicate branches within a conditional structure.",
+        "samples": [
+          {
+            "file": "src/test/resources/checks/sample_programs/s1871_invalid_duplicate_branch.c85_m",
+            "classification": "noncompliant",
+            "branches": {
+              "valid": ["branch1"],
+              "invalid": [],
+              "duplicate": ["branch2", "branch3"]
+            }
+          },
+          {
+            "file": "src/test/resources/checks/sample_programs/s1871_valid_duplicate_branch.c85_m",
+            "classification": "compliant",
+            "branches": {
+              "valid": ["branch1", "branch2", "branch3"],
+              "invalid": [],
+              "duplicate": []
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

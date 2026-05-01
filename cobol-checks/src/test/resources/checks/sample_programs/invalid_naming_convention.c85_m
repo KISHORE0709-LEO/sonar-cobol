@@ -3,8 +3,11 @@ PROGRAM-ID. INVALID-NAMING.
 DATA DIVISION.
 WORKING-STORAGE SECTION.
 01 WS-NAME PIC X(30).
-01 A  PIC 9(3). // Noncompliant
-01 B  PIC 9(3). // Noncompliant
+* Serial: 001
+* Noncompliant
+01 A  PIC 9(3).
+* Noncompliant
+01 B  PIC 9(3).
 PROCEDURE DIVISION.
 MAIN-PARA.
     MOVE "KISHORE" TO WS-NAME.

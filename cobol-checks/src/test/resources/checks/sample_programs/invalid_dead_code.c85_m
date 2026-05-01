@@ -5,10 +5,13 @@ WORKING-STORAGE SECTION.
 01 WS-RESULT PIC X(10).
 PROCEDURE DIVISION.
 MAIN-PARA.
-    IF 1 = 2 // Noncompliant
+* Serial: 005
+* Noncompliant
+    IF 1 = 2
         MOVE "NEVER" TO WS-RESULT
     END-IF.
-    IF 5 > 10 // Noncompliant
+* Noncompliant
+    IF 5 > 10
         DISPLAY "UNREACHABLE"
     END-IF.
     DISPLAY WS-RESULT.

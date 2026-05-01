@@ -58,7 +58,7 @@ public class CobolCognitiveComplexityCheck extends CobolCheck {
       String name = label != null ? label.getTokenValue() : "unknown";
       addIssue(
         "Reduce cognitive complexity of paragraph '" + name + "' (nesting depth " + maxDepth
-          + " exceeds maximum of " + MAX_NESTING_DEPTH + ").",
+          + " exceeds maximum of " + MAX_NESTING_DEPTH + "). Nested conditional and control structures (IF, PERFORM, WHILE, etc.) increase cognitive load.",
         paragraph
       );
     }
@@ -68,7 +68,9 @@ public class CobolCognitiveComplexityCheck extends CobolCheck {
     int max = currentDepth;
     for (AstNode child : node.getChildren()) {
       int childDepth = currentDepth;
-      if (child.is(CobolGrammar.COBOL_IF_STATEMENT)) {
+      if (child.is(CobolGrammar.COBOL_IF_STATEMENT)
+        || child.is(CobolGrammar.PERFORM_STATEMENT)
+        || child.is(CobolGrammar.WHILE_STATEMENT)) {
         childDepth = currentDepth + 1;
       }
       int result = computeMaxNestingDepth(child, childDepth);

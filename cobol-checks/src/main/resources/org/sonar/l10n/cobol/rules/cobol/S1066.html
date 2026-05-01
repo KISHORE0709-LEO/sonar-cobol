@@ -1,1 +1,19 @@
 <p>When an IF statement contains only another IF with no ELSE, the two can be merged into a single IF using AND, reducing nesting and improving readability.</p>
+
+<h2>Noncompliant Code Example</h2>
+<pre>
+IF A = 1
+	IF B = 2
+		PERFORM ACTION-1         *&gt; Noncompliant — merge the two IFs using AND
+	END-IF
+END-IF.
+</pre>
+
+<h2>Compliant Code Example</h2>
+<pre>
+IF A = 1 AND B = 2
+	PERFORM ACTION-1           *&gt; OK — collapsed into one IF
+END-IF.
+</pre>
+
+<p>Sequence numbers (leading columns used in some COBOL sources) are ignored by the analyzer when locating the statement to report on; place comments on the same logical statement to mark expected findings.</p>

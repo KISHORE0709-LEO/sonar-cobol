@@ -6,8 +6,12 @@ WORKING-STORAGE SECTION.
 01 WS-TAX    PIC 9(6).
 PROCEDURE DIVISION.
 MAIN-PARA.
-    MOVE 50000 TO WS-SALARY. // Noncompliant
-    ADD 5000 TO WS-TAX. // Noncompliant
-    COMPUTE WS-TAX = WS-SALARY - 3000. // Noncompliant
+* Serial: 003
+* Noncompliant
+    MOVE 50000 TO WS-SALARY.
+* Noncompliant
+    ADD 5000 TO WS-TAX.
+* Noncompliant
+    COMPUTE WS-TAX = WS-SALARY - 3000.
     DISPLAY WS-SALARY.
     STOP RUN.

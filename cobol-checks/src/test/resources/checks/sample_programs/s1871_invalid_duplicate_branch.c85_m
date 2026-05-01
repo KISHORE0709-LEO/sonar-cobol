@@ -1,17 +1,22 @@
 IDENTIFICATION DIVISION.
-PROGRAM-ID. VALID-DUPLICATE-BRANCH.
+PROGRAM-ID. INVALID-DUPLICATE-BRANCH.
 DATA DIVISION.
 WORKING-STORAGE SECTION.
 01 WS-SCORE  PIC 9(3).
 PROCEDURE DIVISION.
 MAIN-PARA.
+*
+* --- Noncompliant: ELSE branch duplicates ELSE-IF branch (S1871) ---
+*
     MOVE 75 TO WS-SCORE.
     IF WS-SCORE > 90
         DISPLAY "EXCELLENT"
     ELSE IF WS-SCORE > 50
+* Serial: 009
+* Noncompliant {{This branch's implementation duplicates another branch in the same conditional structure.}}
         DISPLAY "PASS"
     ELSE
-        DISPLAY "FAIL"
+        DISPLAY "PASS"
     END-IF
     END-IF.
     STOP RUN.

@@ -1,17 +1,21 @@
 IDENTIFICATION DIVISION.
-PROGRAM-ID. INVALID-DUPLICATE-BRANCH.
+PROGRAM-ID. VALID-DUPLICATE-BRANCH.
 DATA DIVISION.
 WORKING-STORAGE SECTION.
 01 WS-SCORE  PIC 9(3).
 PROCEDURE DIVISION.
 MAIN-PARA.
+*
+* --- Compliant: all three branches have different implementations ---
+*
+* Serial: 016
     MOVE 75 TO WS-SCORE.
     IF WS-SCORE > 90
         DISPLAY "EXCELLENT"
     ELSE IF WS-SCORE > 50
         DISPLAY "PASS"
-    ELSE // Noncompliant {{This branch's implementation duplicates another branch in the same conditional structure.}}
-        DISPLAY "PASS"
+    ELSE
+        DISPLAY "FAIL"
     END-IF
     END-IF.
     STOP RUN.

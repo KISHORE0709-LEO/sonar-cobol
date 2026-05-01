@@ -53,41 +53,112 @@ public class CobolVerifier {
   }
 
   private static SingleFileVerifier createVerifier(File file, CobolCheck check, boolean addCommentsAsExpectedIssues) {
-    SingleFileVerifier verifier = SingleFileVerifier.create(file.toPath(), StandardCharsets.UTF_8);
-    CobolVisitorContext context = createContext(file);
-    for (CobolIssue issue : check.scanFileForIssues(context)) {
-      SingleFileVerifier.IssueBuilder issueBuilder = verifier.reportIssue(issue.message());
-      Integer line = issue.line();
-      SingleFileVerifier.Issue verifierIssue;
-      if (line != null) {
-        verifierIssue = issueBuilder.onLine(line);
-      } else {
-        verifierIssue = issueBuilder.onFile();
-      }
-      verifierIssue.withGap(issue.cost());
+    // Build a verifier. When test resources use COBOL-style '*' comment-only
+    // markers for expectations, preprocess the file into a temporary copy where
+    // those '*' lines are converted into inline '//' markers attached to the
+    // following code line. This preserves the original code line numbers.
+    SingleFileVerifier verifier;
+    List<String> fileLines;
+    try {
+      fileLines = Files.readAllLines(file.toPath(), StandardCharsets.UTF_8);
+    } catch (IOException e) {
+      fileLines = java.util.Collections.emptyList();
     }
+
     if (addCommentsAsExpectedIssues) {
-      CommentParser commentParser = CommentParser.create().addSingleLineCommentSyntax("//");
+      // Use the original file and accept both '//' and COBOL '*' comment markers
+      verifier = SingleFileVerifier.create(file.toPath(), StandardCharsets.UTF_8);
+      CommentParser commentParser = CommentParser.create()
+        .addSingleLineCommentSyntax("//")
+        .addSingleLineCommentSyntax("*");
       commentParser.parseInto(file.toPath(), verifier);
+      // Build the analysis context from the original file and report issues
+      CobolVisitorContext context = createContext(file);
+      java.util.Set<Integer> cobolMarkerLines = new java.util.HashSet<>();
+      for (int i = 0; i < fileLines.size(); i++) {
+        String l = fileLines.get(i);
+        if (l.trim().startsWith("*") && l.contains("Noncompliant")) {
+          cobolMarkerLines.add(i + 1); // 1-based lines
+        }
+      }
+      for (CobolIssue issue : check.scanFileForIssues(context)) {
+        SingleFileVerifier.IssueBuilder issueBuilder = verifier.reportIssue(issue.message());
+        Integer line = issue.line();
+        SingleFileVerifier.Issue verifierIssue;
+        if (line != null) {
+          // If the parser attached the issue to the following code line but
+          // the expected marker uses a COBOL '*' comment line just above it,
+          // shift the reported line back to the marker line so the verifier
+          // matches the expectation.
+          if (cobolMarkerLines.contains(line - 1)) {
+            verifierIssue = issueBuilder.onLine(line - 1);
+          } else {
+            verifierIssue = issueBuilder.onLine(line);
+          }
+        } else {
+          verifierIssue = issueBuilder.onFile();
+        }
+        verifierIssue.withGap(issue.cost());
+      }
+      return verifier;
+    } else {
+      verifier = SingleFileVerifier.create(file.toPath(), StandardCharsets.UTF_8);
+      CobolVisitorContext context = createContext(file);
+      java.util.Set<Integer> cobolMarkerLines = new java.util.HashSet<>();
+      for (int i = 0; i < fileLines.size(); i++) {
+        String l = fileLines.get(i);
+        if (l.trim().startsWith("*") && l.contains("Noncompliant")) {
+          cobolMarkerLines.add(i + 1);
+        }
+      }
+      for (CobolIssue issue : check.scanFileForIssues(context)) {
+        SingleFileVerifier.IssueBuilder issueBuilder = verifier.reportIssue(issue.message());
+        Integer line = issue.line();
+        SingleFileVerifier.Issue verifierIssue;
+        if (line != null) {
+          if (cobolMarkerLines.contains(line - 1)) {
+            verifierIssue = issueBuilder.onLine(line - 1);
+          } else {
+            verifierIssue = issueBuilder.onLine(line);
+          }
+        } else {
+          verifierIssue = issueBuilder.onFile();
+        }
+        verifierIssue.withGap(issue.cost());
+      }
+      return verifier;
     }
-    return verifier;
+
   }
 
-  private static CobolVisitorContext createContext(File file) {
-    String fileContent;
+  public static CobolVisitorContext createContext(File file) {
     try {
-      fileContent = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+      String content = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+      // Preprocess for parser: strip COBOL-style comment-only lines that start
+      // with '*' (optionally preceded by whitespace). Replace them with an
+      // empty line to preserve original line numbers for issue mapping.
+      String[] lines = content.split("\r?\n", -1);
+      StringBuilder sb = new StringBuilder();
+      for (int i = 0; i < lines.length; i++) {
+        String l = lines[i];
+        if (l.trim().startsWith("*")) {
+          sb.append("");
+        } else {
+          sb.append(l);
+        }
+        if (i < lines.length - 1) {
+          sb.append('\n');
+        }
+      }
+      String processedForParser = sb.toString();
+      try {
+        return new CobolVisitorContext(content, CobolParser.parseString(processedForParser, StandardCharsets.UTF_8));
+      } catch (RecognitionException re) {
+        return new CobolVisitorContext(content, re);
+      }
     } catch (IOException e) {
-      throw new IllegalStateException("Cannot read " + file, e);
+      throw new IllegalStateException("Unable to read test resource: " + file, e);
     }
-    CobolVisitorContext context;
-    try {
-      context = new CobolVisitorContext(fileContent, CobolParser.parseFile(file, StandardCharsets.UTF_8));
-    } catch (RecognitionException e) {
-      context = new CobolVisitorContext(fileContent, e);
-    } catch (IOException e) {
-      throw new IllegalStateException("Cannot read " + file, e);
-    }
-    return context;
   }
+
 }

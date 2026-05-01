@@ -46,7 +46,11 @@ public class CobolCollapsibleIfCheck extends CobolCheck {
 
   @Override
   public List<AstNodeType> subscribedTo() {
-    return Collections.singletonList(CobolGrammar.COBOL_IF_STATEMENT);
+    // Support other collapsible constructs in future (WHILE, PERFORM)
+    List<AstNodeType> list = new ArrayList<>();
+    list.add(CobolGrammar.COBOL_IF_STATEMENT);
+    list.add(CobolGrammar.WHILE_STATEMENT);
+    return list;
   }
 
   @Override
@@ -60,7 +64,7 @@ public class CobolCollapsibleIfCheck extends CobolCheck {
     }
     AstNode nested = thenStatements.get(0).getFirstDescendant(CobolGrammar.COBOL_IF_STATEMENT);
     if (nested != null && !hasElseBranch(nested)) {
-      addIssue("Merge this collapsible IF statement with its inner IF using AND.", ifNode);
+      addIssue("Merge this collapsible statement with its inner statement using AND.", ifNode);
     }
   }
 

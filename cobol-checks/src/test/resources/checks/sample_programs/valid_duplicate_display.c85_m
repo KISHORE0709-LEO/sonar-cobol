@@ -6,6 +6,10 @@ WORKING-STORAGE SECTION.
 01 WS-AGE  PIC 9(3).
 PROCEDURE DIVISION.
 MAIN-PARA.
+*
+* --- Compliant: each DISPLAY statement is unique ---
+*
+* Serial: 017
     MOVE "KISHORE" TO WS-NAME.
     MOVE 25 TO WS-AGE.
     DISPLAY WS-NAME.

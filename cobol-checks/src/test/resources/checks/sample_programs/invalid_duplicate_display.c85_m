@@ -5,9 +5,16 @@ WORKING-STORAGE SECTION.
 01 WS-NAME PIC X(20).
 PROCEDURE DIVISION.
 MAIN-PARA.
+*
+* --- Noncompliant: duplicate DISPLAY statements ---
+*
     MOVE "KISHORE" TO WS-NAME.
     DISPLAY WS-NAME.
-    DISPLAY WS-NAME. // Noncompliant
+* Serial: 006
+* Noncompliant {{Remove this duplicated DISPLAY statement.}}
+    DISPLAY WS-NAME.
     DISPLAY "DONE".
-    DISPLAY "DONE". // Noncompliant
+* Serial: 007
+* Noncompliant {{Remove this duplicated DISPLAY statement.}}
+    DISPLAY "DONE".
     STOP RUN.

@@ -11,6 +11,14 @@
   S1871 fires only when a chain has <em>more than 2 branches</em> and only <em>some</em> of them are duplicates.
 </p>
 
+<p>
+    <strong>Compliant scenarios (exactly two):</strong>
+    <ol>
+        <li>All branches are distinct — no issue.</li>
+        <li>All branches are identical — reported by S3923 instead of S1871.</li>
+    </ol>
+</p>
+
 <h2>Noncompliant Code Example</h2>
 <pre>
 IF WS-CODE = 1
